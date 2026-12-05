@@ -1,3 +1,9 @@
+## 0.2.4 (2026-12-05)
+
+### Features
+
+- build arm64 images and support NVIDIA GPUs
+
 ## 0.2.3 (2026-11-26)
 
 ### Fixes
