@@ -56,6 +56,9 @@ resources:
   limits:
     memory: 2Gi
 
+# The node's GPU runtime, such as `nvidia`. See "NVIDIA GPUs" in the README.
+runtimeClassName: ""
+
 nodeSelector: {}
 tolerations: []
 affinity: {}

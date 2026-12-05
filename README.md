@@ -33,6 +33,7 @@ Chromium's profile lives on a PVC, so a dashboard login survives restarts.
 | `env` | `[]` | Extra environment. See below. |
 | `hostNetwork` | `true` | Needed for input hotplug. See below. |
 | `shmSize` | `512Mi` | Memory-backed `/dev/shm` for Chromium. |
+| `runtimeClassName` | `""` | The node's GPU runtime, such as `nvidia`. See [NVIDIA GPUs](#nvidia-gpus). |
 | `resources`, `nodeSelector`, `tolerations`, `affinity` | | As usual. |
 
 These environment variables tune the display and browser:
@@ -67,6 +68,26 @@ are off either way.
   reaches the host network namespace.
 - **The panel's node.** Use `panelResource` with a device plugin, or a
   `nodeSelector`.
+
+## NVIDIA GPUs
+
+The image runs on amd64 and arm64. Intel and AMD GPUs work with the Mesa
+drivers in the image. An NVIDIA GPU needs the driver's own Xorg and EGL
+libraries, which the NVIDIA container runtime mounts in:
+
+```yaml
+runtimeClassName: nvidia
+resources:
+  limits:
+    nvidia.com/gpu: 1
+env:
+  - name: NVIDIA_DRIVER_CAPABILITIES
+    value: graphics,display,utility
+```
+
+The host must load `nvidia_drm` with `modeset=1`, or X finds no outputs.
+To compare GPU and CPU rendering, set `CHROMIUM_FLAGS` to `--disable-gpu` for
+the CPU run.
 
 ## How it runs
 
