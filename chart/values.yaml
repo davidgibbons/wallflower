@@ -56,8 +56,9 @@ resources:
   limits:
     memory: 2Gi
 
-# The node's GPU runtime, such as `nvidia`. See "NVIDIA GPUs" in the README.
-runtimeClassName: ""
+# The host's driver library directory, such as /usr/local/lib on Talos. When it
+# holds NVIDIA's driver, X and Chromium use it. See "NVIDIA GPUs" in the README.
+hostLibDir: ""
 
 nodeSelector: {}
 tolerations: []
