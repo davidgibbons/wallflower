@@ -19,6 +19,18 @@ chmod 0640 /run/kiosk.conf
 # The session reads the token from /run/kiosk.conf; keep it out of Chromium's environment.
 unset HA_TOKEN
 
+# Link in the node's NVIDIA driver where the NVIDIA container runtime would put
+# it. Only its own files: the host directory can hold a whole glibc.
+if [ -e /run/host-lib/libEGL_nvidia.so.0 ]; then
+    ln -sf /run/host-lib/lib*nvidia*.so* /run/host-lib/xorg /usr/local/lib/
+    ldconfig
+    mkdir -p /usr/share/glvnd/egl_vendor.d /usr/share/egl/egl_external_platform.d
+    icd() { printf '{"file_format_version":"1.0.0","ICD":{"library_path":"%s"}}\n' "$1" > "$2"; }
+    icd libEGL_nvidia.so.0 /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+    icd libnvidia-egl-xcb.so.1 /usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
+    icd libnvidia-egl-xlib.so.1 /usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
+fi
+
 # X runs as root and the session as kiosk, because Chromium refuses to run as
 # root with its sandbox on. When X exits, xinit and the container exit with it.
 # -nocursor: the panel is touch-only, so X draws no pointer.
