@@ -1,3 +1,9 @@
+## 0.2.5 (2026-12-05)
+
+### Features
+
+- use the host's NVIDIA driver when hostLibDir is set
+
 ## 0.2.4 (2026-12-05)
 
 ### Features
