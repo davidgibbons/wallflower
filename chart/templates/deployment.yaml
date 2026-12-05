@@ -24,6 +24,9 @@ spec:
       {{- end }}
     spec:
       hostNetwork: {{ .Values.hostNetwork }}
+      {{- with .Values.runtimeClassName }}
+      runtimeClassName: {{ . }}
+      {{- end }}
       # X runs as root and drops Chromium to the image's kiosk user (uid 1000).
       securityContext:
         runAsUser: 0
